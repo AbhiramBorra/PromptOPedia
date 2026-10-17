@@ -1,0 +1,918 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Prompt | Prompt-O-Pedia</title>
+
+  <style>
+    :root {
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --blue-light: #eff6ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --background: #f8fafc;
+      --white: #ffffff;
+      --danger: #dc2626;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .app {
+      width: 300%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 22px;
+    }
+
+    /* Header */
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      background: var(--blue);
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .brand {
+      flex: 1;
+    }
+
+    .brand h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Page introduction */
+
+    .intro {
+      margin-top: 24px;
+    }
+
+    .intro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .intro h1 {
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: -0.5px;
+    }
+
+    .step-label {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .intro p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin: 20px 0 22px;
+    }
+
+    .progress div {
+      flex: 1;
+      height: 5px;
+      background: #e5e7eb;
+      border-radius: 20px;
+    }
+
+    .progress .active {
+      background: var(--blue);
+    }
+
+    /* Form fields */
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .optional {
+      color: #9ca3af;
+      font-weight: 400;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    textarea {
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .prompt-editor {
+      min-height: 160px;
+    }
+
+    .field-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 7px;
+    }
+
+    .helper,
+    .counter {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .counter {
+      white-space: nowrap;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 12px;
+      margin: 6px 0 0;
+      min-height: 0;
+    }
+
+    .invalid {
+      border-color: var(--danger) !important;
+    }
+
+    /* Agreement */
+
+    .agreement {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .agreement label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .agreement input {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--blue);
+      border: none;
+      color: white;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 650;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--background);
+    }
+
+    /* Preview */
+
+    .preview-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .category-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .preview-card h3 {
+      margin: 14px 0 8px;
+      font-size: 16px;
+    }
+
+    .preview-description {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .preview-prompt {
+      background: var(--background);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 15px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      line-height: 1.7;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .tag {
+      background: #f3f4f6;
+      border-radius: 20px;
+      padding: 5px 10px;
+      color: #4b5563;
+      font-size: 11px;
+    }
+
+    .notice {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #1e40af;
+      font-size: 12px;
+    }
+
+    /* Confirmation */
+
+    .success-screen {
+      text-align: center;
+      padding: 45px 6px 20px;
+    }
+
+    .success-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #d1fae5;
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+    }
+
+    .success-screen h2 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .status-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 25px 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-align: left;
+      font-size: 12px;
+    }
+
+    .status {
+      color: #92400e;
+      font-weight: 650;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 360px) {
+      .app {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">P</div>
+      <div class="brand">
+        <h2>Prompt-O-Pedia</h2>
+        <p>Community Prompt Library</p>
+      </div>
+    </header>
+
+    <!-- STEP 1: Form -->
+    <section id="formStep">
+
+      <div class="intro">
+        <div class="intro-top">
+          <h1>Share a prompt</h1>
+          <span class="step-label">Step 1 of 2</span>
+        </div>
+        <p>
+          Have a useful prompt? Share it with the community
+          and help others work smarter.
+        </p>
+      </div>
+
+      <div class="progress">
+        <div class="active"></div>
+        <div></div>
+      </div>
+
+      <form id="promptForm" novalidate>
+
+        <!-- Title -->
+        <div class="field">
+          <label class="field-label" for="promptTitle">
+            Prompt title <span class="required">*</span>
+          </label>
+          <input
+            id="promptTitle"
+            type="text"
+            maxlength="80"
+            placeholder="e.g. Find your workflow bottleneck"
+          />
+          <div class="field-info">
+            <span class="helper">Give your prompt a clear name.</span>
+            <span class="counter" id="titleCount">0/80</span>
+          </div>
+          <p class="error" id="titleError"></p>
+        </div>
+
+        <!-- Category -->
+        <div class="field">
+          <label class="field-label" for="category">
+            Category <span class="required">*</span>
+          </label>
+          <select id="category">
+            <option value="">Select a category</option>
+            <option>Productivity</option>
+            <option>Code</option>
+            <option>Writing</option>
+            <option>Images</option>
+            <option>Research</option>
+            <option>Email</option>
+            <option>Other</option>
+          </select>
+          <p class="error" id="categoryError"></p>
+        </div>
+
+        <!-- Description -->
+        <div class="field">
+          <label class="field-label" for="description">
+            What does this prompt do?
+            <span class="required">*</span>
+          </label>
+          <textarea
+            id="description"
+            rows="3"
+            maxlength="160"
+            placeholder="Explain what this prompt helps users accomplish..."
+          ></textarea>
+          <div class="field-info">
+            <span class="helper">One or two sentences.</span>
+            <span class="counter" id="descCount">0/160</span>
+          </div>
+          <p class="error" id="descriptionError"></p>
+        </div>
+
+        <!-- Main prompt -->
+        <div class="field">
+          <label class="field-label" for="promptText">
+            Your prompt <span class="required">*</span>
+          </label>
+          <textarea
+            id="promptText"
+            class="prompt-editor"
+            maxlength="4000"
+            placeholder="Paste your prompt here...
+
+Use [brackets] for details users should customize."
+          ></textarea>
+          <div class="field-info">
+            <span class="helper">
+              Make it reusable and easy to customize.
+            </span>
+            <span class="counter" id="promptCount">0/4000</span>
+          </div>
+          <p class="error" id="promptError"></p>
+        </div>
+
+        <!-- Tags -->
+        <div class="field">
+          <label class="field-label" for="tags">
+            Tags <span class="optional">(optional)</span>
+          </label>
+          <input
+            id="tags"
+            type="text"
+            placeholder="e.g. productivity, planning, career"
+          />
+          <div class="field-info">
+            <span class="helper">
+              Separate with commas. Maximum 5 tags.
+            </span>
+          </div>
+          <p class="error" id="tagsError"></p>
+        </div>
+
+        <!-- Agreement -->
+        <div class="agreement">
+          <label for="agreement">
+            <input id="agreement" type="checkbox" />
+            <span>
+              I created this prompt or have permission to
+              share it, and agree to the community guidelines.
+            </span>
+          </label>
+          <p class="error" id="agreementError"></p>
+        </div>
+
+        <button class="btn-primary" type="submit">
+          Preview submission →
+        </button>
+      </form>
+    </section>
+
+    <!-- STEP 2: Preview -->
+    <section id="previewStep" class="hidden">
+
+      <div class="intro">
+        <div class="intro-top">
+          <h1>Review your prompt</h1>
+          <span class="step-label">Step 2 of 2</span>
+        </div>
+        <p>
+          Check how your prompt will appear before submitting.
+        </p>
+      </div>
+
+      <div class="progress">
+        <div class="active"></div>
+        <div class="active"></div>
+      </div>
+
+      <div class="preview-card">
+
+        <span class="category-badge" id="previewCategory"></span>
+
+        <h3 id="previewTitle"></h3>
+
+        <p class="preview-description" id="previewDescription"></p>
+
+        <div class="preview-prompt" id="previewPrompt"></div>
+
+        <div class="tags" id="previewTags"></div>
+
+      </div>
+
+      <div class="notice">
+        <span>🛡️</span>
+        <span>
+          Your prompt will be checked for spam, duplicates,
+          privacy risks, and community guideline violations
+          before it becomes public.
+        </span>
+      </div>
+
+      <button class="btn-primary" id="submitBtn" type="button">
+        Simulate submission for review →
+      </button>
+
+      <button class="btn-secondary" id="editBtn" type="button">
+        ← Edit prompt
+      </button>
+
+    </section>
+
+    <!-- STEP 3: Demo confirmation -->
+    <section id="successStep" class="hidden">
+
+      <div class="success-screen">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Submission preview complete!</h2>
+
+        <p>
+          Your prompt is ready to enter the moderation queue.
+          This demonstration does not send data to a server.
+        </p>
+
+        <div class="status-box">
+          <span>Demo status</span>
+          <span class="status">Pending review</span>
+        </div>
+
+        <button class="btn-primary" id="newPromptBtn" type="button">
+          Create another prompt
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const form = $("promptForm");
+
+    const fields = {
+      title: $("promptTitle"),
+      category: $("category"),
+      description: $("description"),
+      promptText: $("promptText"),
+      tags: $("tags"),
+      agreement: $("agreement")
+    };
+
+    const limits = {
+      title: 80,
+      description: 160,
+      promptText: 4000
+    };
+
+    const DRAFT_KEY = "promptopedia_submit_draft";
+
+    function updateCounters() {
+      $("titleCount").textContent =
+        `${fields.title.value.length}/${limits.title}`;
+
+      $("descCount").textContent =
+        `${fields.description.value.length}/${limits.description}`;
+
+      $("promptCount").textContent =
+        `${fields.promptText.value.length}/${limits.promptText}`;
+    }
+
+    function getTags() {
+      return fields.tags.value
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(Boolean);
+    }
+
+    function getData() {
+      return {
+        title: fields.title.value.trim(),
+        category: fields.category.value,
+        description: fields.description.value.trim(),
+        promptText: fields.promptText.value.trim(),
+        tags: getTags(),
+        rightsConfirmed: fields.agreement.checked
+      };
+    }
+
+    function saveDraft() {
+      const draft = {
+        ...getData(),
+        tagsInput: fields.tags.value
+      };
+
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (error) {
+        console.warn("Draft could not be saved:", error);
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const saved = localStorage.getItem(DRAFT_KEY);
+        if (!saved) return;
+
+        const draft = JSON.parse(saved);
+
+        fields.title.value = draft.title || "";
+        fields.category.value = draft.category || "";
+        fields.description.value = draft.description || "";
+        fields.promptText.value = draft.promptText || "";
+        fields.tags.value = draft.tagsInput || "";
+        fields.agreement.checked = !!draft.rightsConfirmed;
+
+        updateCounters();
+      } catch (error) {
+        console.warn("Draft could not be restored:", error);
+      }
+    }
+
+    function showError(field, message) {
+      const errorMap = {
+        title: "titleError",
+        category: "categoryError",
+        description: "descriptionError",
+        promptText: "promptError",
+        tags: "tagsError",
+        agreement: "agreementError"
+      };
+
+      $(errorMap[field]).textContent = message;
+
+      const input = fields[field];
+
+      if (field !== "agreement") {
+        input.classList.toggle("invalid", !!message);
+      }
+
+      input.setAttribute("aria-invalid", String(!!message));
+    }
+
+    function validate() {
+      const data = getData();
+      let valid = true;
+      let firstInvalid = null;
+
+      function check(field, message) {
+        showError(field, message);
+
+        if (message) {
+          valid = false;
+          if (!firstInvalid) firstInvalid = fields[field];
+        }
+      }
+
+      check(
+        "title",
+        data.title.length < 8 || data.title.length > 80
+          ? "Title must contain 8–80 characters."
+          : ""
+      );
+
+      check(
+        "category",
+        !data.category ? "Please select a category." : ""
+      );
+
+      check(
+        "description",
+        data.description.length < 15 ||
+        data.description.length > 160
+          ? "Description must contain 15–160 characters."
+          : ""
+      );
+
+      check(
+        "promptText",
+        data.promptText.length < 40 ||
+        data.promptText.length > 4000
+          ? "Prompt must contain 40–4,000 characters."
+          : ""
+      );
+
+      const uniqueTags = new Set(
+        data.tags.map(tag => tag.toLowerCase())
+      );
+
+      let tagsError = "";
+
+      if (data.tags.length > 5) {
+        tagsError = "You can add up to 5 tags.";
+      } else if (data.tags.some(tag => tag.length > 24)) {
+        tagsError = "Each tag must be 24 characters or fewer.";
+      } else if (uniqueTags.size !== data.tags.length) {
+        tagsError = "Please remove duplicate tags.";
+      }
+
+      check("tags", tagsError);
+
+      check(
+        "agreement",
+        !data.rightsConfirmed
+          ? "Please confirm that you can share this prompt."
+          : ""
+      );
+
+      if (!valid && firstInvalid) {
+        firstInvalid.focus();
+      }
+
+      return valid;
+    }
+
+    function showStep(id) {
+      ["formStep", "previewStep", "successStep"].forEach(step => {
+        $(step).classList.toggle("hidden", step !== id);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function showPreview() {
+      const data = getData();
+
+      // textContent ensures submitted text is not executed as HTML.
+      $("previewTitle").textContent = data.title;
+      $("previewCategory").textContent = data.category;
+      $("previewDescription").textContent = data.description;
+      $("previewPrompt").textContent = data.promptText;
+
+      const tagsContainer = $("previewTags");
+      tagsContainer.replaceChildren();
+
+      data.tags.forEach(tag => {
+        const element = document.createElement("span");
+        element.className = "tag";
+        element.textContent = "#" + tag;
+        tagsContainer.appendChild(element);
+      });
+
+      showStep("previewStep");
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      if (validate()) {
+        saveDraft();
+        showPreview();
+      }
+    });
+
+    Object.values(fields).forEach(input => {
+      const eventName =
+        input.type === "checkbox" || input.tagName === "SELECT"
+          ? "change"
+          : "input";
+
+      input.addEventListener(eventName, () => {
+        updateCounters();
+        saveDraft();
+      });
+    });
+
+    $("editBtn").addEventListener("click", () => {
+      showStep("formStep");
+    });
+
+    $("submitBtn").addEventListener("click", () => {
+      // DEMO ONLY.
+      // Replace this with a real authenticated API request.
+      //
+      // Example:
+      // const response = await fetch("/api/prompts", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify(getData())
+      // });
+      //
+      // Only show a real pending status after the server
+      // successfully stores the submission.
+
+      showStep("successStep");
+    });
+
+    $("newPromptBtn").addEventListener("click", () => {
+      form.reset();
+
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch (error) {
+        console.warn("Could not clear draft:", error);
+      }
+
+      document.querySelectorAll(".error").forEach(element => {
+        element.textContent = "";
+      });
+
+      document.querySelectorAll(".invalid").forEach(element => {
+        element.classList.remove("invalid");
+      });
+
+      Object.values(fields).forEach(input => {
+        input.removeAttribute("aria-invalid");
+      });
+
+      updateCounters();
+      showStep("formStep");
+    });
+
+    loadDraft();
+    updateCounters();
+  </script>
+</body>
+</html>

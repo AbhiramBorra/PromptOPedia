@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt-O-Pedia</title>
+
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --primary-light: #eff6ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --background: #f8fafc;
+      --white: #ffffff;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: auto;
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER */
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: white;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      flex: 1;
+    }
+
+    .brand h2 {
+      font-size: 17px;
+      margin: 0;
+      letter-spacing: -0.4px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      font-size: 20px;
+    }
+
+    .icon-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .icon-btn.active {
+      color: var(--primary);
+    }
+
+    /* CONTENT */
+
+    .content {
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* SEARCH */
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f3f4f6;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 0 14px;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .search-box:focus-within {
+      background: white;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+
+    .search-icon {
+      color: #9ca3af;
+      font-size: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .search-box input::placeholder {
+      color: #9ca3af;
+    }
+
+    /* CATEGORIES */
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 23px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-btn {
+      padding: 9px 15px;
+      background: #f3f4f6;
+      border: none;
+      border-radius: 20px;
+      color: #4b5563;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .category-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .category-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* SECTION HEADER */
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+
+    .section-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trending-icon {
+      color: #f97316;
+      font-size: 17px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* PROMPT CARDS */
+
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+      background: white;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .prompt-card:hover {
+      border-color: #bfdbfe;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .bookmark-btn {
+      font-size: 20px;
+    }
+
+    .prompt-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+
+    .prompt-description {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 10px;
+      line-height: 1.5;
+    }
+
+    .prompt-text {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.65;
+      color: #374151;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .prompt-text.expanded {
+      display: block;
+      overflow: visible;
+    }
+
+    .read-more {
+      background: none;
+      border: none;
+      padding: 8px 0 0;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* CARD ACTIONS */
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .vote-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vote-btn {
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      width: 30px;
+      height: 30px;
+      color: var(--muted);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .vote-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .vote-btn.selected {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .vote-count {
+      min-width: 28px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 650;
+      color: #4b5563;
+    }
+
+    .copy-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      background: var(--primary-light);
+      border: none;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: #dbeafe;
+    }
+
+    .copy-btn.copied {
+      background: #d1fae5;
+      color: var(--success);
+    }
+
+    /* SEE MORE */
+
+    .see-more {
+      display: block;
+      width: 100%;
+      margin: 17px 0 24px;
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .see-more:hover {
+      text-decoration: underline;
+    }
+
+    /* LIBRARY BUTTON */
+
+    .library-cta {
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .library-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* EMPTY STATE */
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 15px;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      color: var(--text);
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .empty-state p {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* BOTTOM NAVIGATION */
+
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 10px 8px;
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+    }
+
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 4px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .nav-icon {
+      font-size: 21px;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-item:hover {
+      color: var(--primary);
+    }
+
+    /* RESPONSIVENESS */
+
+    @media (max-width: 360px) {
+      .header,
+      .content {
+        padding: 16px;
+      }
+
+      .prompt-card {
+        padding: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">P</div>
+
+      <div class="brand">
+        <h2>Prompt-O-Pedia</h2>
+        <p>Discover better prompts</p>
+      </div>
+
+      <button class="icon-btn" title="My saved prompts"
+              id="headerSavedBtn" aria-label="My saved prompts">
+        ♡
+      </button>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- SEARCH -->
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search prompts, tasks, topics..."
+          aria-label="Search prompts"
+        >
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="categories" id="categories">
+        <button class="category-btn active" data-category="All">
+          All
+        </button>
+        <button class="category-btn" data-category="Images">
+          Images
+        </button>
+        <button class="category-btn" data-category="Code">
+          Code
+        </button>
+        <button class="category-btn" data-category="Email">
+          Email
+        </button>
+        <button class="category-btn" data-category="Writing">
+          Writing
+        </button>
+        <button class="category-btn" data-category="Productivity">
+          Productivity
+        </button>
+        <button class="category-btn" data-category="Research">
+          Research
+        </button>
+      </div>
+
+      <!-- SECTION HEADING -->
+      <div class="section-header">
+        <h3 id="sectionTitle">
+          Trending <span class="trending-icon">↗</span>
+        </h3>
+        <span class="section-subtitle" id="sectionSubtitle">
+          Popular prompts
+        </span>
+      </div>
+
+      <!-- PROMPT LIST -->
+      <div id="promptList" class="prompt-list"></div>
+
+      <!-- VIEW MORE -->
+      <button id="seeMoreBtn" class="see-more">
+        See More →
+      </button>
+
+      <!-- LIBRARY CTA -->
+      <button id="libraryBtn" class="library-cta">
+        My Prompt Library
+      </button>
+
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button id="discoverNav" class="nav-item active">
+        <span class="nav-icon">⌕</span>
+        Discover
+      </button>
+
+      <button id="savedNav" class="nav-item">
+        <span class="nav-icon">♡</span>
+        Saved
+      </button>
+
+      <a href="submit-prompt.html" class="nav-item">
+        <span class="nav-icon">＋</span>
+        Submit
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    // =============================================
+    // SAMPLE PROMPT DATA
+    // Replace with database/API results later.
+    // =============================================
+
+    const prompts = [
+      {
+        id: 1,
+        title: "Find your biggest workflow bottleneck",
+        category: "Productivity",
+        description: "Identify what's slowing you down.",
+        text: "Find the biggest bottleneck in my workflow [describe your current routine or paste scenario], explain why it is slowing me down, and suggest one simple fix that would save the most time.",
+        votes: 175
+      },
+      {
+        id: 2,
+        title: "Make a difficult decision",
+        category: "Productivity",
+        description: "Compare options before making a choice.",
+        text: "I'm facing this decision: [describe situation]. Give me 3 options: conservative, moderate, and aggressive. Outline the pros, cons, and first step for each.",
+        votes: 130
+      },
+      {
+        id: 3,
+        title: "Professional email writer",
+        category: "Email",
+        description: "Turn rough notes into polished emails.",
+        text: "Write a professional but natural-sounding email based on these notes: [insert notes]. Keep the tone friendly, concise, and clear. Avoid overly formal or robotic language.",
+        votes: 111
+      },
+      {
+        id: 4,
+        title: "Debug my code",
+        category: "Code",
+        description: "Find and understand programming errors.",
+        text: "Act as an experienced software engineer. Analyze the following code: [paste code]. Identify possible bugs, explain why they occur, and suggest a solution. Explain the reasoning before providing corrected code.",
+        votes: 98
+      },
+      {
+        id: 5,
+        title: "Create a detailed image prompt",
+        category: "Images",
+        description: "Generate better prompts for AI image tools.",
+        text: "Create a detailed image generation prompt based on this idea: [describe idea]. Include lighting, camera perspective, composition, visual style, color palette, and environmental details.",
+        votes: 89
+      },
+      {
+        id: 6,
+        title: "Improve my writing",
+        category: "Writing",
+        description: "Make your writing clear and engaging.",
+        text: "Review the following text: [insert text]. Improve clarity, flow, grammar, and readability while maintaining my original voice and meaning. Explain the most important changes.",
+        votes: 76
+      },
+      {
+        id: 7,
+        title: "Analyze a research paper",
+        category: "Research",
+        description: "Understand research methodologies and results.",
+        text: "Act as an expert research scientist. Analyze the following research paper: [paste paper]. Explain its main question, methodology, results, assumptions, limitations, and possible future research directions.",
+        votes: 62
+      },
+      {
+        id: 8,
+        title: "Plan my day effectively",
+        category: "Productivity",
+        description: "Build a realistic daily schedule.",
+        text: "Help me organize my day. Here are my tasks: [list tasks]. Estimate time requirements, prioritize based on importance and urgency, and create a realistic schedule that includes breaks.",
+        votes: 54
+      }
+    ];
+
+    // =============================================
+    // APP STATE
+    // =============================================
+
+    let activeCategory = "All";
+    let activePage = "Discover";
+    let showAll = false;
+
+    function readStorage(key, fallback) {
+      try {
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    let savedPrompts = readStorage("savedPrompts", []);
+    let userVotes = readStorage("userVotes", {});
+
+    if (!Array.isArray(savedPrompts)) savedPrompts = [];
+    if (!userVotes || typeof userVotes !== "object" ||
+        Array.isArray(userVotes)) userVotes = {};
+
+    const searchInput = document.getElementById("searchInput");
+    const promptList = document.getElementById("promptList");
+    const seeMoreBtn = document.getElementById("seeMoreBtn");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionSubtitle = document.getElementById("sectionSubtitle");
+
+    // =============================================
+    // FILTERING
+    // =============================================
+
+    function getFilteredPrompts() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      return prompts
+        .filter(prompt => {
+          const matchesCategory =
+            activeCategory === "All" ||
+            prompt.category === activeCategory;
+
+          const matchesSearch =
+            prompt.title.toLowerCase().includes(query) ||
+            prompt.description.toLowerCase().includes(query) ||
+            prompt.text.toLowerCase().includes(query) ||
+            prompt.category.toLowerCase().includes(query);
+
+          const matchesPage =
+            activePage === "Discover" ||
+            savedPrompts.includes(prompt.id);
+
+          return matchesCategory && matchesSearch && matchesPage;
+        })
+        .sort((a, b) => {
+          const aScore = a.votes + (userVotes[a.id] || 0);
+          const bScore = b.votes + (userVotes[b.id] || 0);
+          return bScore - aScore;
+        });
+    }
+
+    // =============================================
+    // CREATE PROMPT CARD
+    // =============================================
+
+    function createPromptCard(prompt) {
+      const card = document.createElement("article");
+      card.className = "prompt-card";
+
+      // Fixed markup only; prompt data is added
+      // using textContent rather than innerHTML.
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="card-category"></span>
+          <button class="icon-btn bookmark-btn"
+                  aria-label="Save prompt"></button>
+        </div>
+
+        <h4 class="prompt-title"></h4>
+        <p class="prompt-description"></p>
+        <p class="prompt-text"></p>
+
+        <button class="read-more">Show more</button>
+
+        <div class="card-actions">
+          <div class="vote-group">
+            <button class="vote-btn upvote"
+                    aria-label="Upvote">↑</button>
+            <span class="vote-count"></span>
+            <button class="vote-btn downvote"
+                    aria-label="Downvote">↓</button>
+          </div>
+
+          <button class="copy-btn">▢ Copy prompt</button>
+        </div>
+      `;
+
+      card.querySelector(".card-category").textContent =
+        prompt.category;
+
+      card.querySelector(".prompt-title").textContent =
+        prompt.title;
+
+      card.querySelector(".prompt-description").textContent =
+        prompt.description;
+
+      const promptText = card.querySelector(".prompt-text");
+      promptText.textContent = prompt.text;
+
+      // BOOKMARK
+      const bookmarkBtn = card.querySelector(".bookmark-btn");
+      const isSaved = savedPrompts.includes(prompt.id);
+
+      bookmarkBtn.textContent = isSaved ? "♥" : "♡";
+      bookmarkBtn.classList.toggle("active", isSaved);
+      bookmarkBtn.setAttribute(
+        "aria-label", isSaved ? "Remove bookmark" : "Save prompt"
+      );
+
+      bookmarkBtn.addEventListener("click", () => {
+        toggleSave(prompt.id);
+      });
+
+      // EXPAND / COLLAPSE
+      const readMoreBtn = card.querySelector(".read-more");
+
+      readMoreBtn.addEventListener("click", () => {
+        const expanded = promptText.classList.toggle("expanded");
+
+        readMoreBtn.textContent =
+          expanded ? "Show less" : "Show more";
+      });
+
+      // VOTES
+      const currentVote = userVotes[prompt.id] || 0;
+
+      const upvoteBtn = card.querySelector(".upvote");
+      const downvoteBtn = card.querySelector(".downvote");
+
+      upvoteBtn.classList.toggle("selected", currentVote === 1);
+      downvoteBtn.classList.toggle("selected", currentVote === -1);
+
+      card.querySelector(".vote-count").textContent =
+        prompt.votes + currentVote;
+
+      upvoteBtn.addEventListener("click", () => {
+        vote(prompt.id, 1);
+      });
+
+      downvoteBtn.addEventListener("click", () => {
+        vote(prompt.id, -1);
+      });
+
+      // COPY
+      const copyBtn = card.querySelector(".copy-btn");
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await copyText(prompt.text);
+
+          copyBtn.textContent = "✓ Copied!";
+          copyBtn.classList.add("copied");
+
+          setTimeout(() => {
+            copyBtn.textContent = "▢ Copy prompt";
+            copyBtn.classList.remove("copied");
+          }, 1600);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+        }
+      });
+
+      return card;
+    }
+
+    // =============================================
+    // RENDER PROMPTS
+    // =============================================
+
+    function renderPrompts() {
+      const filtered = getFilteredPrompts();
+      const visible = showAll ? filtered : filtered.slice(0, 3);
+
+      promptList.replaceChildren();
+
+      if (activePage === "Saved") {
+        sectionTitle.textContent = "My Prompt Library";
+        sectionSubtitle.textContent =
+          `${filtered.length} saved`;
+      } else {
+        sectionTitle.textContent = "Trending ↗";
+        sectionSubtitle.textContent = "Popular prompts";
+      }
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+
+        const heading = document.createElement("h3");
+        const message = document.createElement("p");
+
+        if (activePage === "Saved" && savedPrompts.length === 0) {
+          heading.textContent = "No saved prompts yet";
+          message.textContent =
+            "Bookmark prompts you like to find them here.";
+        } else {
+          heading.textContent = "No prompts found";
+          message.textContent =
+            "Try another search or choose a different category.";
+        }
+
+        empty.innerHTML = '<div class="empty-icon">⌕</div>';
+        empty.append(heading, message);
+        promptList.appendChild(empty);
+      } else {
+        visible.forEach(prompt => {
+          promptList.appendChild(createPromptCard(prompt));
+        });
+      }
+
+      // Show more if more than 3 results
+      seeMoreBtn.style.display =
+        filtered.length > 3 ? "block" : "none";
+
+      seeMoreBtn.textContent =
+        showAll ? "Show Less ↑" : "See More →";
+
+      document.getElementById("libraryBtn").style.display =
+        activePage === "Discover" ? "block" : "none";
+    }
+
+    // =============================================
+    // SAVE PROMPTS
+    // =============================================
+
+    function toggleSave(id) {
+      if (savedPrompts.includes(id)) {
+        savedPrompts = savedPrompts.filter(item => item !== id);
+      } else {
+        savedPrompts.push(id);
+      }
+
+      localStorage.setItem(
+        "savedPrompts",
+        JSON.stringify(savedPrompts)
+      );
+
+      renderPrompts();
+    }
+
+    // =============================================
+    // VOTING
+    // =============================================
+
+    function vote(id, direction) {
+      const previousVote = userVotes[id] || 0;
+
+      userVotes[id] =
+        previousVote === direction ? 0 : direction;
+
+      localStorage.setItem(
+        "userVotes",
+        JSON.stringify(userVotes)
+      );
+
+      renderPrompts();
+    }
+
+    // =============================================
+    // COPY TO CLIPBOARD
+    // =============================================
+
+    async function copyText(text) {
+      if (navigator.clipboard &&
+          window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      // Fallback for local browser previews.
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const copied = document.execCommand("copy");
+      textarea.remove();
+
+      if (!copied) {
+        throw new Error("Clipboard unavailable");
+      }
+    }
+
+    // =============================================
+    // NAVIGATION
+    // =============================================
+
+    function navigate(page) {
+      activePage = page;
+      showAll = false;
+      activeCategory = "All";
+
+      searchInput.value = "";
+
+      document.querySelectorAll(".category-btn")
+        .forEach(btn => {
+          btn.classList.toggle(
+            "active",
+            btn.dataset.category === "All"
+          );
+        });
+
+      document.getElementById("discoverNav")
+        .classList.toggle("active", page === "Discover");
+
+      document.getElementById("savedNav")
+        .classList.toggle("active", page === "Saved");
+
+      renderPrompts();
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =============================================
+    // EVENT LISTENERS
+    // =============================================
+
+    searchInput.addEventListener("input", () => {
+      showAll = false;
+      renderPrompts();
+    });
+
+    document.querySelectorAll(".category-btn")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.category;
+          showAll = false;
+
+          document.querySelectorAll(".category-btn")
+            .forEach(btn => btn.classList.remove("active"));
+
+          button.classList.add("active");
+
+          renderPrompts();
+        });
+      });
+
+    seeMoreBtn.addEventListener("click", () => {
+      showAll = !showAll;
+      renderPrompts();
+    });
+
+    document.getElementById("libraryBtn")
+      .addEventListener("click", () => navigate("Saved"));
+
+    document.getElementById("headerSavedBtn")
+      .addEventListener("click", () => navigate("Saved"));
+
+    document.getElementById("discoverNav")
+      .addEventListener("click", () => navigate("Discover"));
+
+    document.getElementById("savedNav")
+      .addEventListener("click", () => navigate("Saved"));
+
+    // Initialize homepage
+    renderPrompts();
+  </script>
+
+</body>
+</html>
