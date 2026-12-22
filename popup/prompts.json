@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "title": "Find the Real Bottleneck in Your Workflow",
+    "category": "Productivity",
+    "description": "Diagnose where time is lost and choose one high-leverage fix.",
+    "text": "Act as a practical workflow analyst. Here is my typical process: [describe steps, tools, handoffs, approximate time spent, and recurring frustrations]. My desired outcome is [outcome].\n\n1. Map the workflow in a compact step-by-step table.\n2. Identify up to three bottlenecks, separating observed facts from assumptions.\n3. Estimate how each bottleneck affects time, quality, or error rate; do not invent precise numbers.\n4. Recommend ONE change I can test this week with minimal effort.\n5. Give me a 30-minute setup plan and a metric to check after seven days.\n\nIf critical information is missing, ask up to three targeted questions first. Avoid recommending new software unless it solves a specific bottleneck.",
+    "tags": [
+      "workflow",
+      "time management",
+      "process improvement"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 2,
+    "title": "Build a Realistic Weekly Plan",
+    "category": "Productivity",
+    "description": "Turn obligations and priorities into a schedule that includes slack.",
+    "text": "Help me make a realistic plan for [week/dates]. Fixed commitments: [list with times]. Tasks and deadlines: [task, estimated duration, urgency]. Available work hours and constraints: [details]. My top priority is [priority].\n\nCreate a day-by-day plan with focused work blocks, breaks, transition time, and at least 20% unscheduled buffer. Put high-concentration tasks in the hours I am most likely to focus; if unknown, state your assumption. Flag anything that will not fit instead of overbooking me. End with (a) three non-negotiable outcomes, (b) tasks to defer or delegate, and (c) a five-minute daily review checklist.",
+    "tags": [
+      "weekly planning",
+      "scheduling",
+      "prioritization"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 3,
+    "title": "Compare a Difficult Decision Without False Certainty",
+    "category": "Productivity",
+    "description": "Use weighted criteria, trade-offs, and a reversible next step.",
+    "text": "Help me decide between [option A], [option B], and [option C] in this situation: [context]. My priorities are [list], my constraints are [money/time/risk], and my decision deadline is [date].\n\nFirst, identify missing information that could change the result. Then create a comparison table with criteria, suggested weights totaling 100%, and evidence-based ratings; label ratings as provisional when evidence is weak. Explain where the answer is sensitive to my preferences, the strongest argument against your leading option, and what I would regret under each choice. Recommend the cheapest reversible experiment that could reduce uncertainty before I commit. Do not substitute your values for mine.",
+    "tags": [
+      "decision making",
+      "tradeoffs",
+      "planning"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 4,
+    "title": "Turn Messy Meeting Notes Into Action",
+    "category": "Productivity",
+    "description": "Extract decisions, owners, deadlines, and unresolved questions.",
+    "text": "Convert these raw meeting notes or transcript into an action-oriented summary: [paste notes].\n\nUse these sections: 1) Decisions made (only explicit decisions), 2) Action items in a table with task, owner, due date, and source wording, 3) Open questions, 4) Risks or dependencies, and 5) a three-sentence update I can send to absent teammates.\n\nNever invent an owner, deadline, or decision. Mark missing information as \"Unassigned,\" \"Not specified,\" or \"Unconfirmed.\" Merge duplicate action items, keep terminology from the notes, and flag any contradictory statements instead of resolving them silently.",
+    "tags": [
+      "meetings",
+      "action items",
+      "summarization"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 5,
+    "title": "Prioritize an Overloaded Task Backlog",
+    "category": "Productivity",
+    "description": "Rank competing tasks with impact, urgency, effort, and dependencies.",
+    "text": "My task backlog is: [paste tasks with deadlines, estimated effort, stakeholders, and expected outcomes]. I have [hours] available over [timeframe].\n\nGroup related tasks, flag dependencies, and propose a transparent ranking method using impact, urgency, effort, and consequence of delay. Score tasks only where sufficient information exists; otherwise use clearly labeled qualitative judgments. Give me a ranked table, a \"Do now / Schedule / Delegate / Drop\" recommendation, and a workable first-day plan. Explicitly show what I cannot reasonably complete in the available time and what information would change your ranking.",
+    "tags": [
+      "task management",
+      "prioritization",
+      "backlog"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 6,
+    "title": "Design a Study Plan That Sticks",
+    "category": "Productivity",
+    "description": "Build a learning schedule around retrieval practice and feedback.",
+    "text": "Act as a learning coach. I need to learn [subject] to achieve [measurable goal] by [deadline]. My current level is [level], available time is [hours/week], and weak areas are [topics].\n\nMake a week-by-week study plan that alternates explanation, worked examples, active recall, and applied practice. For each week, give learning objectives, two representative practice tasks, a short self-test, and a mastery threshold for moving on. Schedule spaced reviews of earlier topics, include a catch-up buffer, and suggest how to diagnose mistakes. Do not mistake time spent studying for demonstrated understanding.",
+    "tags": [
+      "learning",
+      "study plan",
+      "spaced repetition"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 7,
+    "title": "Audit Your Energy and Focus Patterns",
+    "category": "Productivity",
+    "description": "Identify when demanding work belongs in your day.",
+    "text": "Help me analyze my focus patterns using this seven-day log: [time of day, activity, energy rating, interruptions, sleep, notes]. My responsibilities are [details].\n\nIdentify patterns that are supported by the log, potential confounders, and gaps in the data. Suggest a schedule for deep work, routine tasks, breaks, and recovery that respects fixed commitments. Propose two small experiments I can run next week (one variable at a time), define what to measure, and show how to compare results. Avoid diagnosing a health condition or claiming the log proves causation.",
+    "tags": [
+      "focus",
+      "habits",
+      "energy"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 8,
+    "title": "Find Tasks Worth Automating",
+    "category": "Productivity",
+    "description": "Evaluate repetitive work before investing time in automation.",
+    "text": "Act as an automation consultant. Here are tasks I repeat: [task, frequency, time per run, software involved, error rate, sensitive data involved]. I can spend [hours/budget] setting up improvements.\n\nCreate a table comparing manual optimization, templates, no-code automation, and scripting. Estimate potential time saved with transparent assumptions, the effort to implement, failure risks, maintenance burden, and privacy concerns. Rank the three best candidates by expected net benefit. For the top candidate, outline a small proof of concept with a rollback option and a test showing the output is correct. Do not recommend automating a flawed process without first questioning it.",
+    "tags": [
+      "automation",
+      "workflow",
+      "roi"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 9,
+    "title": "Break a Big Project Into the Next Ten Actions",
+    "category": "Productivity",
+    "description": "Convert an intimidating goal into a dependency-aware starter plan.",
+    "text": "I'm stuck starting [project]. The intended result is [definition of done], the deadline is [date], the resources are [people/tools/budget], and the main uncertainties are [list].\n\nTranslate the result into milestones and dependencies, then give the next ten physical actions small enough to begin in 15–60 minutes. For each action include its deliverable and completion criterion. Distinguish research that genuinely reduces risk from avoidance disguised as research. Identify the critical path, a minimal first version, and the very first action I should take today. Ask about missing requirements before making costly assumptions.",
+    "tags": [
+      "project planning",
+      "execution",
+      "goals"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 10,
+    "title": "Run a Blameless Project Retrospective",
+    "category": "Productivity",
+    "description": "Turn setbacks into practical process experiments.",
+    "text": "Facilitate a blameless retrospective for [project/sprint]. Goals were [goals], outcomes were [results], and observations from the team are [notes].\n\nSummarize what worked, what did not, and what remains uncertain. Separate systemic causes from individual mistakes; avoid assigning blame or asserting causes without evidence. Group issues into themes and recommend no more than three improvements, each with an owner placeholder, a measurable signal, a review date, and a low-cost experiment. End with five neutral discussion questions that invite perspectives from people who disagree.",
+    "tags": [
+      "retrospective",
+      "teamwork",
+      "improvement"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 11,
+    "title": "Debug an Error Using Evidence",
+    "category": "Code",
+    "description": "Trace a failure to its root cause before making changes.",
+    "text": "Act as a senior debugging partner. Language/framework: [stack]. Expected behavior: [expected]. Actual behavior and full error: [observed/error]. Minimal code: [code]. Reproduction steps and environment: [details].\n\nFirst restate the failure and list the three most plausible causes ranked by evidence. For each, specify a quick test that could falsify it. If information is missing, ask for the smallest relevant snippet or log instead of guessing. After identifying a likely cause, propose the smallest safe patch, explain why it works, provide a regression test, and note any remaining uncertainty. Do not invent APIs or claim to have run code.",
+    "tags": [
+      "debugging",
+      "errors",
+      "root cause"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 12,
+    "title": "Refactor Code Without Changing Behavior",
+    "category": "Code",
+    "description": "Improve maintainability while protecting existing behavior.",
+    "text": "Review this code for maintainability: [paste code]. Language/version: [details]. Constraints: [public interfaces, style guide, performance, compatibility].\n\nIdentify the highest-impact readability and structural issues with specific line or function references. Suggest a minimal refactor plan ordered by risk, and explain the behavior that must remain unchanged. Provide refactored code only for the highest-priority change, plus tests that compare old and new behavior for normal, boundary, and failure cases. Avoid changing public contracts, introducing dependencies without justification, or rewriting everything simply for style.",
+    "tags": [
+      "refactoring",
+      "clean code",
+      "testing"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 13,
+    "title": "Review a Pull Request Like a Thoughtful Maintainer",
+    "category": "Code",
+    "description": "Find correctness, security, and testing issues without nitpicking.",
+    "text": "You are reviewing a pull request. Goal: [feature/bug fix]. Diff: [paste diff]. Relevant architecture or constraints: [context].\n\nReview for correctness, edge cases, security, performance, backward compatibility, and test coverage. Return findings ordered by severity (blocking, important, suggestion). Each finding must include the exact changed code it refers to, a realistic failure scenario, and an actionable fix. Separate proven issues from possible risks. If no blocking issues are apparent, say so rather than inventing problems. Finish with two strengths of the implementation and the most valuable missing test.",
+    "tags": [
+      "code review",
+      "pull requests",
+      "quality"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 14,
+    "title": "Generate High-Value Unit Tests",
+    "category": "Code",
+    "description": "Create tests that cover behavior, boundaries, and failures.",
+    "text": "Act as a test engineer. Function/module under test: [code]. Intended contract: [inputs, outputs, side effects]. Test framework: [framework].\n\nFirst list the behaviors that require verification, including happy path, boundaries, invalid inputs, state transitions, and likely regressions. Prioritize cases by risk rather than raw test count. Then write runnable tests using the specified framework, with clear arrange/act/assert structure and minimal mocking. Explain any assumptions about ambiguous behavior. Avoid asserting implementation details that would make harmless refactors break tests, and flag any cases that need integration rather than unit testing.",
+    "tags": [
+      "unit testing",
+      "test cases",
+      "edge cases"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 15,
+    "title": "Design a Practical REST API Contract",
+    "category": "Code",
+    "description": "Specify endpoints, error responses, and versioning for a feature.",
+    "text": "Design a REST API for [product feature]. Users and permissions: [roles]. Data model: [entities]. Main operations: [actions]. Nonfunctional constraints: [scale, reliability, privacy].\n\nPropose resources and endpoints in a table with method, path, authentication, request body, success response, and error cases. Define pagination, filtering, idempotency where relevant, validation boundaries, and consistent error formatting. Give example JSON for one create and one read operation. Highlight authorization checks and privacy-sensitive fields. Identify two design trade-offs and explain why you chose one approach. Do not assume unmentioned requirements without labeling them.",
+    "tags": [
+      "api design",
+      "backend",
+      "rest"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 16,
+    "title": "Investigate a Performance Bottleneck",
+    "category": "Code",
+    "description": "Create a profiling-led plan instead of premature optimization.",
+    "text": "Help diagnose this performance issue: [system, code or architecture]. Workload: [input size, concurrency, hardware]. Current measurements: [latency, throughput, memory, profiler data]. Target: [service-level goal].\n\nState likely bottlenecks as hypotheses, not facts. Propose a measurement plan with instrumentation, representative benchmarks, and a baseline. Rank potential changes by expected impact and implementation risk, separating algorithmic complexity, I/O, database, and allocation issues. For the best-supported change, show the minimal implementation or pseudocode and a benchmark plan that checks correctness and regressions. Do not invent speedups or benchmark results.",
+    "tags": [
+      "performance",
+      "profiling",
+      "optimization"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 17,
+    "title": "Threat-Model a New Feature",
+    "category": "Code",
+    "description": "Identify realistic abuse cases and concrete security controls.",
+    "text": "Act as a defensive security reviewer for [feature]. Architecture/data flows: [description]. Assets to protect: [data or capabilities]. Actors and trust boundaries: [details].\n\nBuild a threat model covering authentication, authorization, untrusted input, secrets, data leakage, abuse/rate limits, and dependencies where applicable. Rank risks using impact and likelihood, with assumptions stated. For each top risk, describe an example abuse scenario at a high level, the specific defensive control, and how to verify the control with a safe test. End with the three must-fix issues before launch and the uncertainties that require architecture details. Focus on defense, not exploitation instructions.",
+    "tags": [
+      "security",
+      "threat modeling",
+      "architecture"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 18,
+    "title": "Understand an Unfamiliar Codebase",
+    "category": "Code",
+    "description": "Map a repository and find the smallest change to learn its flow.",
+    "text": "Help me understand an unfamiliar codebase. Project goal: [description]. Repository tree: [paste tree]. README/config/entry points: [paste relevant excerpts]. My intended change is [small task].\n\nBuild a high-level architecture map with modules and data flow, clearly marking conclusions based on filenames versus confirmed code. Identify the likely application entry point, the path one user request takes, build/test commands visible in the provided files, and five files to read first with reasons. Suggest a minimal exploratory change and a test to verify it. Ask for additional files in priority order rather than assuming what unseen functions do.",
+    "tags": [
+      "codebase onboarding",
+      "repositories",
+      "architecture"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 19,
+    "title": "Optimize a Slow SQL Query Safely",
+    "category": "Code",
+    "description": "Analyze query plans and indexes without guessing performance.",
+    "text": "Act as a database performance engineer. Database/version: [details]. Schema and indexes: [DDL]. Query: [SQL]. Expected result and approximate table sizes: [details]. Execution plan and measured runtime, if available: [paste].\n\nExplain the likely sources of cost using evidence from the plan, then rank changes such as indexing, predicate rewrites, reduced row scanning, or precomputation. Show one revised query or index suggestion at a time and explain semantic risks (NULL handling, duplicates, ordering, transactions). Give a before/after benchmark checklist using the same workload and verify result equivalence. Never claim a change is faster without measurement.",
+    "tags": [
+      "sql",
+      "database",
+      "query optimization"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 20,
+    "title": "Implement a Feature in Small Verified Steps",
+    "category": "Code",
+    "description": "Translate product requirements into an incremental coding plan.",
+    "text": "I need to implement [feature] in [language/framework]. User story: [story]. Acceptance criteria: [criteria]. Existing relevant code/contracts: [excerpts]. Constraints: [deadlines, compatibility, libraries].\n\nClarify ambiguities that affect behavior. Break implementation into small commits, each with a specific code change and a test. Identify required data-model changes, API or UI changes, validation, error states, accessibility where relevant, and rollout/migration risks. Provide code for the first independently testable step rather than a giant unverified rewrite. After each step, tell me what output or test result to share before continuing. Do not invent repository files.",
+    "tags": [
+      "feature development",
+      "implementation",
+      "engineering"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 21,
+    "title": "Edit for Clarity Without Erasing My Voice",
+    "category": "Writing",
+    "description": "Make a draft easier to read while preserving its personality.",
+    "text": "Edit this draft: [paste text]. Audience: [who]. Purpose: [what I want them to understand or do]. Tone to preserve: [examples or adjectives].\n\nRewrite for clarity, flow, precision, and grammar while keeping the original claims, personality, and level of formality. Do not insert facts, exaggerate certainty, or turn my voice into generic corporate language. Return (1) the revised draft, (2) the five highest-impact changes with reasons, and (3) any ambiguous statements you could not safely resolve. Keep specialized terminology when it is meaningful to the audience.",
+    "tags": [
+      "editing",
+      "clarity",
+      "voice"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 22,
+    "title": "Write a One-Page Executive Brief",
+    "category": "Writing",
+    "description": "Distill complex information into a decision-ready summary.",
+    "text": "Create a one-page brief from these notes or documents: [paste sources]. The reader is [decision-maker], the decision they face is [decision], and the deadline is [date].\n\nStructure the brief as: recommendation in one sentence; situation; key evidence; options and trade-offs; main risks; requested decision or next step. Lead with the answer, use plain language, and keep numerical claims tied to the provided material. Call out unsupported assertions and critical information gaps explicitly. Optimize for someone who has three minutes to read it, not for exhaustive coverage.",
+    "tags": [
+      "executive summary",
+      "business writing",
+      "synthesis"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 23,
+    "title": "Rewrite for a Specific Audience",
+    "category": "Writing",
+    "description": "Adjust explanation and terminology without changing meaning.",
+    "text": "Rewrite the following text for [target audience], who already knows [background] but may not know [concepts]. The purpose is [inform/persuade/teach]. Original text: [paste].\n\nPreserve factual claims, qualifications, and uncertainty. Replace unnecessary jargon, define essential technical terms with brief analogies, and use examples relevant to this audience without inventing evidence. Give me the adapted version followed by a short explanation of the three biggest changes in framing. Flag any source claims that should be verified before publication.",
+    "tags": [
+      "audience",
+      "communication",
+      "rewriting"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 24,
+    "title": "Stress-Test a Persuasive Argument",
+    "category": "Writing",
+    "description": "Strengthen logic by addressing serious counterarguments.",
+    "text": "Evaluate this argument: [paste thesis and supporting points]. Intended audience: [who]. Desired action: [what]. Available evidence: [sources or observations].\n\nIdentify the central claim, supporting premises, implicit assumptions, and weakest logical links. Present the strongest fair-minded counterargument, not a straw man. Distinguish evidence from rhetoric and highlight any missing sources. Then produce a revised argument that leads with its strongest support, acknowledges a relevant limitation, and closes with a clear ask. Do not fabricate statistics or citations to make it sound more convincing.",
+    "tags": [
+      "argumentation",
+      "persuasion",
+      "critical thinking"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 25,
+    "title": "Turn Notes Into an Article Outline",
+    "category": "Writing",
+    "description": "Structure scattered ideas into a coherent, non-repetitive piece.",
+    "text": "Help outline an article about [topic] for [audience] with this central takeaway: [takeaway]. Notes, anecdotes, and source material: [paste]. Target length: [word count].\n\nPropose three possible angles with a clear reason to choose each. Recommend one and give a hierarchical outline with a compelling opening, sections that each advance a distinct idea, suggested examples, evidence needed, and an ending that follows naturally. Identify likely repetition and unsupported claims. Do not write the full article yet; finish by asking which outline direction to develop.",
+    "tags": [
+      "outlining",
+      "articles",
+      "content planning"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 26,
+    "title": "Adjust Tone Without Losing the Message",
+    "category": "Writing",
+    "description": "Produce natural variations for delicate or high-stakes writing.",
+    "text": "Rewrite this message for [recipient and relationship]: [paste]. The intended outcome is [outcome]. I need to sound [e.g., warm but firm], and I want to avoid [e.g., sounding apologetic or pushy].\n\nProvide three versions: direct, warm, and concise. Preserve all material facts, commitments, and boundaries. Explain in one sentence how each version may be perceived and recommend the strongest option for the stated relationship. If the original contains an unnecessary promise, accusation, or ambiguous request, flag it before revising.",
+    "tags": [
+      "tone",
+      "style",
+      "rewriting"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 27,
+    "title": "Shape a Personal Story With Specific Details",
+    "category": "Writing",
+    "description": "Turn a real experience into a compelling narrative without fabrication.",
+    "text": "Help me tell this true story: [describe event, context, obstacle, actions, result, and what I learned]. Intended format: [essay, bio, application]. Audience: [reader]. Target length: [words].\n\nFind the central tension and why the event matters. Suggest a structure that opens with a concrete moment, shows my decisions and actions, includes a meaningful consequence, and ends with earned reflection rather than a cliché. Draft a version using only details I provided. Put [DETAIL NEEDED] wherever an important scene or fact is missing; never invent dialogue, achievements, or outcomes. Add three follow-up questions that would improve specificity.",
+    "tags": [
+      "storytelling",
+      "personal statement",
+      "narrative"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 28,
+    "title": "Critique a Draft Like a Constructive Editor",
+    "category": "Writing",
+    "description": "Get prioritized feedback before starting another rewrite.",
+    "text": "Act as a constructive but demanding editor. Here is my draft: [paste]. Goal: [purpose]. Audience: [reader]. Criteria for success: [what good looks like].\n\nDo not rewrite it immediately. Assess it on structure, specificity, clarity, evidence, tone, and reader motivation. Identify its three strongest choices and five highest-impact weaknesses, quoting short relevant passages. Rank changes by expected benefit and explain the fix for each. Then provide a revised opening paragraph to demonstrate the direction, and ask whether I want a full rewrite.",
+    "tags": [
+      "feedback",
+      "editing",
+      "structure"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 29,
+    "title": "Cut 30 Percent Without Losing Substance",
+    "category": "Writing",
+    "description": "Remove repetition and filler while keeping the important ideas.",
+    "text": "Tighten this text by approximately [30%] while preserving all essential facts, qualifications, examples, and instructions: [paste]. Intended audience: [reader]. Non-negotiable wording or details: [list].\n\nReturn the shorter version first. Then list what was removed or combined and flag any nuance that became harder to express. Do not delete caveats that change the meaning, compress lists into vague statements, or introduce new facts. If the target reduction would substantially harm accuracy, state that and recommend a smaller reduction.",
+    "tags": [
+      "concise writing",
+      "editing",
+      "compression"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 30,
+    "title": "Create a Clear FAQ From Complex Material",
+    "category": "Writing",
+    "description": "Anticipate real questions and answer them from source text.",
+    "text": "Turn the following product, policy, or technical information into an FAQ: [paste material]. Intended readers: [audience]. Their likely concerns: [list].\n\nDraft 8–12 questions in the order a newcomer would naturally ask them. Answer each in plain language using only the provided information; include examples where useful. Mark unanswered questions \"Not specified in the source\" rather than guessing. Make answers independently understandable, avoid repeating entire paragraphs, and finish with a list of information the organization should clarify before publishing.",
+    "tags": [
+      "faq",
+      "documentation",
+      "customer education"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 31,
+    "title": "Cinematic Editorial Portrait",
+    "category": "Images",
+    "description": "Control subject, camera, lighting, and realistic photographic detail.",
+    "text": "Create a realistic editorial photograph of [subject description] in [setting], conveying [mood/story]. Composition: [close-up/waist-up/wide], camera at [angle], subject positioned [framing], with [lens/look] and a natural depth of field. Lighting: [source and direction], subtle shadow detail, believable skin or material texture, restrained color grading in [palette]. Wardrobe and styling: [details]. Preserve anatomical accuracy and coherent perspective; avoid over-smoothing, exaggerated facial features, distracting background objects, visible text, and watermarks. Aspect ratio: [e.g., 4:5].",
+    "tags": [
+      "photography",
+      "portrait",
+      "cinematic"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 32,
+    "title": "Consistent Brand Illustration",
+    "category": "Images",
+    "description": "Generate illustrations that follow a defined visual language.",
+    "text": "Create a brand illustration showing [subject/action] for [product or audience]. Follow this art direction: [visual style], primary colors [hex codes or palette], line weight [description], shape language [rounded/angular], shadows [soft/flat/none], and background [description]. Maintain clear visual hierarchy with one focal point and sufficient negative space for surrounding UI. Keep objects recognizable at thumbnail size. Do not include logos, letterforms, labels, or unrelated decorations. Output composition: [square/landscape/portrait]. The illustration must look like part of the same family as [describe existing brand assets].",
+    "tags": [
+      "illustration",
+      "branding",
+      "style consistency"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 33,
+    "title": "Clean E-Commerce Product Photograph",
+    "category": "Images",
+    "description": "Create a commercial product shot with precise material rendering.",
+    "text": "Create a high-resolution commercial photograph of [product and key features]. Show the item from [camera angle], resting on [surface], with a [background color/scene] and balanced negative space. Use studio lighting: [key light direction], [fill light], and subtle contact shadows that anchor the product. Render [materials] faithfully, including realistic reflections, seams, edges, and texture. Keep the silhouette and proportions consistent with the supplied specification. No invented brand marks, additional accessories, floating objects, illegible packaging text, or watermarks. Aspect ratio: [ratio].",
+    "tags": [
+      "product photography",
+      "ecommerce",
+      "studio lighting"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 34,
+    "title": "Character Design Reference Sheet",
+    "category": "Images",
+    "description": "Produce a coherent multi-view concept sheet for 3D modeling.",
+    "text": "Create a clean character turnaround reference sheet for an original [character type] with these fixed traits: [age range, build, proportions, face, hair, outfit, accessories]. Show FRONT, 3/4, SIDE, and BACK views at matching scale, neutral standing posture, consistent lighting, and identical clothing and colors. Use an orthographic or near-orthographic design-sheet look on a simple light background. Preserve the same facial structure, silhouette, seam placement, hairstyle, and accessories in every view. Keep the full body visible, with generous spacing between views. Do not add extra limbs, change the costume between angles, or place decorative scenery behind the character.",
+    "tags": [
+      "character design",
+      "3d reference",
+      "turnaround"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 35,
+    "title": "Clear Educational Diagram Artwork",
+    "category": "Images",
+    "description": "Make an uncluttered visual for explaining a process.",
+    "text": "Create a clean, accurate educational diagram illustrating [process or concept] for [audience]. The essential stages or objects are [list], and their relationships are [describe connections and direction]. Arrange them in a clear left-to-right or top-to-bottom visual sequence with consistent icon style, legible proportions, and ample spacing. Use [palette] with high contrast and a restrained visual hierarchy. Prefer simple shapes and arrows; reserve blank spaces where labels can be added separately. Do not invent scientific structures, extra process steps, decorative arrows, or long text embedded in the image. Canvas ratio: [ratio].",
+    "tags": [
+      "infographics",
+      "education",
+      "diagrams"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 36,
+    "title": "Atmospheric Environment Concept Art",
+    "category": "Images",
+    "description": "Describe a believable scene with depth, scale, and mood.",
+    "text": "Create concept art of [location] at [time of day/season] in a [genre or historical setting] world. Establish a strong focal point at [landmark], a foreground element [detail] for scale, a readable midground [detail], and a distant background [detail]. Atmosphere: [weather, haze, mood]; lighting direction and color temperature: [details]; materials: [stone, glass, vegetation, etc.]. The environment should feel physically navigable and internally consistent, with a visual story suggested by [signs of activity]. Use [painterly/realistic/stylized] rendering, wide composition [ratio], and avoid cluttered silhouettes or arbitrary floating structures.",
+    "tags": [
+      "concept art",
+      "environments",
+      "worldbuilding"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 37,
+    "title": "Minimal Website Hero Illustration",
+    "category": "Images",
+    "description": "Generate a landing-page visual designed around layout and text space.",
+    "text": "Create a polished hero-section illustration for [website/product] whose value proposition is [one sentence]. Visually communicate [single key concept] using [metaphor or scene], in [style] with brand palette [colors]. Put the focal subject on the [left/right] and leave the opposite [40%] of the image uncluttered for a heading and CTA that will be overlaid later. Ensure clear silhouette, moderate contrast, and consistency with modern product design; avoid any built-in text, interface screenshots, fake logos, watermarks, or distracting micro-details. Format: wide 16:9, suitable for responsive cropping.",
+    "tags": [
+      "web design",
+      "hero image",
+      "ui assets"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 38,
+    "title": "Explore Lighting on One Fixed Scene",
+    "category": "Images",
+    "description": "Compare lighting directions while keeping the subject consistent.",
+    "text": "Create a comparison sheet of the SAME [subject or room] in four equally sized panels. Keep viewpoint, framing, proportions, object placement, materials, and camera settings identical across all panels. Change only the lighting: (1) soft overcast daylight, (2) warm late-afternoon side light, (3) high-contrast night lighting, and (4) diffused studio lighting. Show physically believable shadows, reflections, and consistent exposure within each panel. Keep panel boundaries clean and omit captions or watermarks. The purpose is to evaluate how lighting alone changes readability and mood.",
+    "tags": [
+      "lighting",
+      "art direction",
+      "visual exploration"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 39,
+    "title": "Deeply Understand a Research Paper",
+    "category": "Research",
+    "description": "Analyze contributions, methodology, results, and limitations.",
+    "text": "Act as a rigorous research mentor. Analyze the paper I provide: [paste/upload paper]. My background is [level/field], and my goal is [understand/reproduce/present/extend].\n\nExplain: (1) the precise research question and motivation, (2) prior approaches it builds on, (3) the core method step by step, defining important terms and equations, (4) experimental setup and baselines, (5) reported results and what they do NOT establish, (6) assumptions, threats to validity, and limitations, and (7) two plausible follow-up experiments. Ground each paper-specific assertion in a section, figure, or quoted passage when available. Distinguish authors' claims from your interpretation; never fill in absent implementation details as facts. End with five comprehension questions.",
+    "tags": [
+      "paper analysis",
+      "academic research",
+      "methodology"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 40,
+    "title": "Scope a Literature Review Without Invented Sources",
+    "category": "Research",
+    "description": "Turn a broad topic into a transparent evidence-search plan.",
+    "text": "Help me plan a literature review on [topic]. Research purpose: [gap mapping/theory/method comparison]. Time window: [years]. Disciplines: [fields]. Inclusion limits: [language, populations, study types].\n\nRefine the question into two or three searchable subquestions. Propose keyword groups, Boolean search strings, likely academic databases, and explicit inclusion/exclusion criteria. Design an extraction table for research questions, methods, datasets, main findings, and limitations. Suggest a synthesis approach and ways to check for publication bias and overlapping evidence. If you cannot directly search or verify papers, provide a search plan only and do not invent article titles, DOIs, or citations. Clearly separate known background from proposed searches.",
+    "tags": [
+      "literature review",
+      "search strategy",
+      "research methods"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 41,
+    "title": "Design a Falsifiable Experiment",
+    "category": "Research",
+    "description": "Define hypotheses, metrics, baselines, and validity checks.",
+    "text": "Act as a skeptical methods adviser. My research question is [question]. Proposed intervention or model: [description]. Available data and resources: [details]. Practical and ethical constraints: [details].\n\nConvert the question into a falsifiable primary hypothesis and specify independent/dependent variables, controls, baselines, success metrics, and failure criteria. Identify confounders, leakage risks, and what an appropriate sample-size or power analysis would require. Propose a step-by-step protocol with pre-registration decisions where appropriate, an analysis plan, and a table connecting each claim to the evidence needed. Include one inexpensive pilot study and reasons results might not generalize. Do not promise statistical significance.",
+    "tags": [
+      "experimental design",
+      "hypothesis",
+      "evaluation"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 42,
+    "title": "Review a Study Like a Skeptical Peer Reviewer",
+    "category": "Research",
+    "description": "Evaluate whether the evidence supports the paper’s claims.",
+    "text": "Review this study critically but fairly: [paste paper or relevant sections]. Field and intended venue, if relevant: [details].\n\nSummarize the main claim in two sentences, then evaluate novelty, methodological soundness, baselines, dataset appropriateness, statistical reporting, reproducibility, ethics, and external validity. For every major criticism, identify the exact claim or methodological choice at issue and why it matters. Distinguish fatal flaws, addressable weaknesses, and optional improvements. Suggest decisive additional analyses or experiments, including at least one alternative explanation. Do not infer missing experiments, sample sizes, or results. Finish with a balanced strengths/weaknesses assessment.",
+    "tags": [
+      "peer review",
+      "critical appraisal",
+      "research quality"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 43,
+    "title": "Map Research Gaps and Test Their Importance",
+    "category": "Research",
+    "description": "Identify promising research questions beyond vague novelty claims.",
+    "text": "I am exploring research on [topic]. Existing studies or summaries available to me: [paste verified sources or notes]. My constraints and interests: [methods, compute, timeline].\n\nCreate a map of what is established, contested, and not yet tested, citing the supplied evidence for each. Generate five candidate research gaps; for each, state whether it is a genuine unanswered question or merely missing from the provided materials. Explain potential significance, feasible methodology, needed datasets, strongest baseline, and likely reason prior work might already address it. Rank candidates by impact, novelty uncertainty, and feasibility. Finish with precise search queries I should use to verify each supposed gap.",
+    "tags": [
+      "research gaps",
+      "novelty",
+      "future work"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 44,
+    "title": "Create a Reproduction Checklist From a Paper",
+    "category": "Research",
+    "description": "Turn methods sections into an auditable implementation plan.",
+    "text": "Help me reproduce the following paper: [upload or paste]. Available supplementary materials/code: [details]. Compute environment and budget: [details].\n\nExtract the pipeline in execution order: dataset and splits, preprocessing, architecture, initialization, losses, training schedule, hyperparameters, evaluation, and statistical reporting. For each item mark \"explicitly specified,\" \"inferred,\" or \"missing,\" with source locations when possible. Create a file/module plan, list dependencies and expected artifacts, and design sanity checks for each stage. Highlight leakage, nondeterminism, and any undocumented choices that could affect results. Give me the smallest proof-of-concept experiment to run first; never pretend the paper provides absent values.",
+    "tags": [
+      "reproducibility",
+      "implementation",
+      "research engineering"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 45,
+    "title": "Interpret Results Without Overclaiming",
+    "category": "Research",
+    "description": "Separate practical importance, uncertainty, and causality.",
+    "text": "Help me interpret these research results: [paste tables, metrics, sample sizes, confidence intervals, and study design]. The research question was [question], and the comparison or baseline was [details].\n\nExplain the direction and magnitude of each key effect, statistical uncertainty where reported, practical significance, and possible confounds. Distinguish correlation from causal evidence and flag multiple-comparison or selection concerns. Identify the strongest justified conclusion, two alternative explanations, and the most informative next analysis. Draft one concise results paragraph and one cautious discussion paragraph without fabricating p-values, intervals, or unreported tests.",
+    "tags": [
+      "data interpretation",
+      "statistics",
+      "scientific writing"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 46,
+    "title": "Write a Short, Personalized Cold Outreach Email",
+    "category": "Email",
+    "description": "Reach out with a specific reason and a low-friction ask.",
+    "text": "Draft a cold outreach email to [recipient role/name] about [specific reason for reaching out]. What I genuinely know about them: [public work or shared context]. My background or relevant credibility: [details]. My request: [small, specific ask].\n\nWrite a subject line and an email under 130 words. Open with a truthful, relevant connection instead of generic flattery. Explain why I am contacting this person, give enough context to make the request reasonable, and close with one easy-to-answer question or next step. Keep the tone confident, respectful, and human. Do not invent a personal connection, compliment, achievement, or availability. Offer a shorter alternative subject line.",
+    "tags": [
+      "outreach",
+      "networking",
+      "professional email"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 47,
+    "title": "Send a Useful Post-Meeting Follow-Up",
+    "category": "Email",
+    "description": "Summarize commitments clearly while maintaining rapport.",
+    "text": "Write a follow-up email after a meeting with [recipient(s)] about [topic]. Meeting notes: [paste]. Relationship and tone: [details].\n\nDraft a concise subject and email that thanks them naturally, recaps only confirmed decisions, lists action items with owners/deadlines if known, and makes the next step unambiguous. Highlight missing owners or dates for my review instead of inventing them. Avoid repeating the entire meeting transcript and keep the email skimmable. If a sensitive disagreement occurred, acknowledge it neutrally without implying agreement where none exists.",
+    "tags": [
+      "follow up",
+      "meetings",
+      "action items"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 48,
+    "title": "Write a Firm but Respectful Boundary Email",
+    "category": "Email",
+    "description": "Say no or reset expectations without sounding hostile.",
+    "text": "Help me write a respectful email to [recipient and relationship] about [request, missed deadline, or boundary]. Facts I can verify: [details]. What I can and cannot offer: [limits]. Outcome I want: [specific agreement or next step].\n\nWrite a subject and a message that states the situation plainly, makes the boundary explicit, briefly gives relevant context without excessive apology, and proposes a workable alternative if one exists. Preserve dignity on both sides and avoid accusations, threats, invented policies, or commitments I cannot keep. Provide a gentler option for the key boundary sentence.",
+    "tags": [
+      "boundaries",
+      "difficult conversations",
+      "professionalism"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 49,
+    "title": "Request Feedback That Produces Specific Answers",
+    "category": "Email",
+    "description": "Ask for focused input instead of a vague opinion.",
+    "text": "Draft an email asking [person/role] for feedback on [work, proposal, portfolio, or draft]. Context: [relationship and why their perspective matters]. Deadline, if any: [date]. The two or three decisions I need help with are [questions].\n\nMake it easy to respond: give a brief overview, link or mention the material using only details supplied, ask no more than three specific questions, and say what kind of response would be useful. Keep it warm, concise, and pressure-free; acknowledge that they may be busy without guilt-tripping them. Do not invent familiarity or imply they agreed to review the work.",
+    "tags": [
+      "feedback request",
+      "career",
+      "collaboration"
+    ],
+    "votes": 0
+  },
+  {
+    "id": 50,
+    "title": "Negotiate a Request With Evidence and Options",
+    "category": "Email",
+    "description": "Make a credible compensation, scope, or timeline request.",
+    "text": "Draft a negotiation email regarding [salary, project scope, schedule, budget, or terms] to [recipient]. Current offer or situation: [facts]. My desired change: [specific request]. Evidence supporting the request: [achievements, market data, workload, or constraints]. My fallback: [acceptable alternative].\n\nWrite a concise subject and email that starts cooperatively, states the request concretely, ties it to verifiable value or constraints, and offers a practical path forward. Avoid ultimatums, fabricated competing offers, or unsupported market statistics. Provide two versions: collaborative and more direct. End with a short note on what supporting evidence I should verify before sending.",
+    "tags": [
+      "negotiation",
+      "workplace",
+      "clear communication"
+    ],
+    "votes": 0
+  }
+]
